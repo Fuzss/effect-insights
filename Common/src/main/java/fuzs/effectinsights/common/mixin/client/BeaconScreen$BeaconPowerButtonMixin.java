@@ -3,7 +3,7 @@ package fuzs.effectinsights.common.mixin.client;
 import fuzs.effectinsights.common.EffectInsights;
 import fuzs.effectinsights.common.client.handler.SingleEffectTooltipHandler;
 import fuzs.effectinsights.common.config.ClientConfig;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import fuzs.tooltipinsights.common.api.v1.config.StyledTooltipsConfig;
 import fuzs.tooltipinsights.common.api.v1.config.TooltipDescriptionMode;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -49,7 +49,7 @@ abstract class BeaconScreen$BeaconPowerButtonMixin extends AbstractButton {
             return;
         }
 
-        TooltipBuilder.create().setLines(() -> {
+        TooltipBuilder.create().messages(() -> {
             List<Component> tooltipLines = new ArrayList<>(Arrays.asList(this.createEffectDescription(effect)));
             MobEffectInstance mobEffect = new MobEffectInstance(effect,
                     0,
